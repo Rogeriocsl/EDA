@@ -1,0 +1,109 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.ArrayList;
+public class Main {
+
+    static int somaVetor(int[] vetor, int i){
+
+        if(i == vetor.length){
+            return 0;
+        }
+
+        return vetor[i] + somaVetor(vetor, i + 1);
+    }
+
+
+    static int fatorial(int n){
+        if(n <= 1){
+            return 1;
+        }
+        return n * fatorial(n - 1);
+
+    }
+
+    static void imprimirPares(int n){
+        if(n < 0){
+            return;
+        }
+        imprimirPares(n-1);
+        if(n % 2 == 0){
+            System.out.println(n);
+        }
+
+    }
+
+    static int menorVetor(int[] vetor, int i){
+        if(i == vetor.length - 1){
+            return vetor [0];
+
+        }
+        int restoVetor = menorVetor(vetor, i + 1);
+
+        if(vetor[i] < restoVetor){
+            return vetor[i];
+        }else{
+            return restoVetor;
+        }
+    }
+
+    static void contagemCrescente(int n){
+        if(n < 0){
+            return;
+        }
+        contagemCrescente(n-1);
+        if(n >= 0){
+            System.out.println(n);
+        }
+    }
+
+    static void contagemRegressiva(int n){
+        if(n < 0){
+            return;
+        }
+        if(n >= 0){
+            System.out.println(n);
+        }
+        contagemRegressiva(n - 1);
+
+    }
+
+    static int soma(int n){
+        if(n < 0){
+            return 0;
+        }
+        return n + soma(n - 1);
+    }
+
+    static int potencia(int base, int expoente){
+        if(expoente <= 1){
+            return base;
+        }
+
+        return base * potencia(base, expoente - 1);
+    }
+
+    public static void main(String[] args) {
+        //int[] vetor = {-7, 1, 23, 12,-10};
+
+       // System.out.println(menorVetor(vetor, 1));
+
+      //  imprimirPares(10);
+
+        //contagemCrescente(5);
+
+      //  contagemRegressiva(10);
+
+       // System.out.println(soma(5));
+
+        System.out.println( potencia(2, 4));
+
+
+
+    }
+
+
+
+
+
+
+}
