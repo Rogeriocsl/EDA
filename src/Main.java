@@ -8,7 +8,6 @@ public class Main {
         if(i == vetor.length){
             return 0;
         }
-
         return vetor[i] + somaVetor(vetor, i + 1);
     }
 
@@ -18,6 +17,7 @@ public class Main {
             return 1;
         }
         return n * fatorial(n - 1);
+
 
     }
 
@@ -46,6 +46,18 @@ public class Main {
         }
     }
 
+    static int numeroDeOcorrencia(int[] vetor, int i, int numero){
+        if(i == vetor.length){
+            return 0;
+        }
+
+        if (vetor[i] == numero) {
+            return 1 + numeroDeOcorrencia(vetor, i + 1, numero);
+        }
+
+        return numeroDeOcorrencia(vetor, i + 1, numero);
+    }
+
     static void contagemCrescente(int n){
         if(n < 0){
             return;
@@ -55,6 +67,7 @@ public class Main {
             System.out.println(n);
         }
     }
+
 
     static void contagemRegressiva(int n){
         if(n < 0){
@@ -83,19 +96,20 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        //int[] vetor = {-7, 1, 23, 12,-10};
+         int[] vetor = {-7, 1, 23, 12,-10, 3, 0};
 
        // System.out.println(menorVetor(vetor, 1));
 
       //  imprimirPares(10);
 
-        //contagemCrescente(5);
+       // contagemCrescente(5);
 
       //  contagemRegressiva(10);
 
        // System.out.println(soma(5));
 
-        System.out.println( potencia(2, 4));
+      //  System.out.println( potencia(2, 4));
+        System.out.println(numeroDeOcorrencia(vetor, 0, 0));
 
 
 
