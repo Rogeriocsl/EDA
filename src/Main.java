@@ -34,9 +34,9 @@ public class Main {
 
     static int menorVetor(int[] vetor, int i){
         if(i == vetor.length - 1){
-            return vetor [0];
+            return vetor [i];
 
-        }
+                                                                                                                                                                                       }
         int restoVetor = menorVetor(vetor, i + 1);
 
         if(vetor[i] < restoVetor){
@@ -44,6 +44,22 @@ public class Main {
         }else{
             return restoVetor;
         }
+    }
+
+    static void insertionSort(int[] vetor){
+
+        for(int i = 1; i < vetor.length; i++){
+            int chave = vetor[i];
+            int j = i-1;
+
+            while(j>=0 && chave < vetor[j]){
+                vetor[j+1] = vetor[j];
+                j = j-1;
+            }
+
+            vetor[j+1] = chave;
+        }
+
     }
 
     static int numeroDeOcorrencia(int[] vetor, int i, int numero){
@@ -88,8 +104,8 @@ public class Main {
     }
 
     static int potencia(int base, int expoente){
-        if(expoente <= 1){
-            return base;
+        if(expoente == 0){
+            return 1;
         }
 
         return base * potencia(base, expoente - 1);
@@ -109,8 +125,8 @@ public class Main {
        // System.out.println(soma(5));
 
       //  System.out.println( potencia(2, 4));
-        System.out.println(numeroDeOcorrencia(vetor, 0, 0));
-
+        insertionSort(vetor);
+        System.out.println();
 
 
     }
